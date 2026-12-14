@@ -33,15 +33,20 @@ const resolvers = {
     },
     login: async (parent, { email, password }) => {
       const user = await User.findOne({ email });
+      // One message for both branches: telling the caller whether the address
+      // exists turns the login form into an account enumeration oracle.
+      const invalidCredentials = new AuthenticationError(
+        'Invalid email or password'
+      );
 
       if (!user) {
-        throw new AuthenticationError('No user found with this email address');
+        throw invalidCredentials;
       }
 
       const correctPw = await user.isCorrectPassword(password);
 
       if (!correctPw) {
-        throw new AuthenticationError('Incorrect credentials');
+        throw invalidCredentials;
       }
 
       const token = signToken(user);
