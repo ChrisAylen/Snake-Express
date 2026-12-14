@@ -1,3 +1,5 @@
+require('dotenv').config({ quiet: true });
+
 const db = require('../config/connection');
 const { User, Score } = require('../models');
 const userSeeds = require('./userSeeds.json');

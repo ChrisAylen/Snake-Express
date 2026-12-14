@@ -1,6 +1,17 @@
 const jwt = require('jsonwebtoken');
 
-const secret = 'mysecretssshhhhhhh';
+// The signing secret must come from the environment. It is deliberately not
+// defaulted: a hardcoded fallback would let anyone who can read this file mint
+// valid tokens for any user. See server/.env.example.
+const secret = process.env.JWT_SECRET;
+
+if (!secret) {
+  throw new Error(
+    'JWT_SECRET is not set. Copy server/.env.example to server/.env and set a ' +
+      'long random value, or provide JWT_SECRET in the process environment.'
+  );
+}
+
 const expiration = '2h';
 
 module.exports = {

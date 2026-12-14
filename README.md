@@ -33,7 +33,19 @@ The game keeps track of user scores using both local storage (just for local use
     
 'npm i' to install the necessary dependencies.
 
-If you are going to use a remote Mongo DB (e.g. Atlas) then you will need to configure an environmental variable with the following contents:
+Before starting the server, create your environment file from the template:
+
+```
+cp server/.env.example server/.env
+```
+
+`JWT_SECRET` is required - the server refuses to start without it, because a hardcoded token secret would let anyone forge a login. Generate one with:
+
+```
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+If you are going to use a remote Mongo DB (e.g. Atlas) then set `MONGODB_URI` in the same file:
 
 ```
 MONGODB_URI=yourMongoStringGoesHere
