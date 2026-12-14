@@ -28,13 +28,14 @@ const userSchema = new Schema({
   ],
 });
 
-userSchema.pre('save', async function (next) {
+// Mongoose 9 no longer passes a `next` callback to async middleware, and
+// calling one throws "next is not a function". The promise returned by this
+// async function is what signals completion.
+userSchema.pre('save', async function () {
   if (this.isNew || this.isModified('password')) {
     const saltRounds = 10;
     this.password = await bcrypt.hash(this.password, saltRounds);
   }
-
-  next();
 });
 
 userSchema.methods.isCorrectPassword = async function (password) {
